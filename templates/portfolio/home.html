@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block preloader %}
+    {% include 'portfolio/partials/_preloader.html' %}
+{% endblock %}
+
+{% block content %}
+    {% include 'portfolio/partials/_hero.html' %}
+    {% include 'portfolio/partials/_about.html' %}
+    {% include 'portfolio/partials/_skills.html' %}
+    {% include 'portfolio/partials/_projects.html' %}
+    {% include 'portfolio/partials/_education.html' %}
+    {% include 'portfolio/partials/_services.html' %}
+    {% include 'portfolio/partials/_cv.html' %}
+    {% include 'portfolio/partials/_contact.html' %}
+{% endblock %}

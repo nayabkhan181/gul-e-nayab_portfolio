@@ -1,0 +1,106 @@
+<section id="home" class="py-16 lg:py-24">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7">
+                <div class="hero-anim inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6 shadow-sm" style="--hero-delay: 0ms">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <span>{{ profile.availability_status }}</span>
+                </div>
+
+                <h1 class="hero-anim font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-extrabold leading-[1.08] tracking-tight mb-5" style="--hero-delay: 90ms">
+                    Hi, I'm <span class="hero-gradient-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400 bg-clip-text text-transparent">{{ profile.full_name }}</span><br>
+                    <span class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-600 dark:text-slate-400 inline-flex flex-wrap items-center gap-x-1">
+                        <span id="heroTypewriter" data-roles="{{ profile.headline }}|Python &amp; SQLite Backend Engineer|Responsive Tailwind &amp; JS Builder|Firebase &amp; Netlify Developer">{{ profile.headline }}</span>
+                        <span class="typewriter-caret" aria-hidden="true">|</span>
+                    </span>
+                </h1>
+
+                <p class="hero-anim text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mb-8 leading-relaxed" style="--hero-delay: 180ms">
+                    {{ profile.hero_tagline }}
+                </p>
+
+                <div class="hero-anim flex flex-wrap items-center gap-3.5 mb-9" style="--hero-delay: 260ms">
+                    <a href="#projects" class="btn-shine inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-lg shadow-emerald-500/25 hover:-translate-y-0.5 hover:shadow-emerald-500/35 transition">
+                        <span>Explore My Projects</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-semibold text-sm border border-slate-300 dark:border-white/15 text-slate-800 dark:text-slate-100 hover:border-emerald-400 hover:bg-emerald-500/10 hover:-translate-y-0.5 transition">
+                        Contact Me
+                    </a>
+                    {% if profile.resume_file %}
+                        <a href="{{ profile.resume_file.url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl font-semibold text-sm bg-slate-200/70 dark:bg-elevated border border-slate-300/70 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+                            Download Resume
+                        </a>
+                    {% endif %}
+                </div>
+
+                <div class="hero-anim flex flex-wrap items-center gap-2.5" style="--hero-delay: 340ms" aria-label="Core stack">
+                    <span class="font-mono text-xs uppercase tracking-wider text-slate-500 mr-1">Core Stack</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">Python</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">Django</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">Tailwind CSS</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">JavaScript</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">Firebase</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">SQLite</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 hero-anim" style="--hero-delay: 220ms">
+                <div class="hero-code-float rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 overflow-hidden shadow-2xl shadow-slate-900/10 dark:shadow-black/40" aria-label="Developer architecture preview">
+                    <div class="flex items-center justify-between gap-3 px-4 py-3 bg-slate-100 dark:bg-elevated border-b border-slate-200 dark:border-white/10">
+                        <div class="flex gap-1.5" aria-hidden="true">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500/85"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500/85"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/85"></span>
+                        </div>
+                        <div class="flex gap-1" role="tablist" aria-label="Code preview tabs">
+                            <button type="button" class="code-tab is-active font-mono text-xs px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 transition" data-code-tab="views" role="tab" aria-selected="true">views.py</button>
+                            <button type="button" class="code-tab font-mono text-xs px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 transition" data-code-tab="models" role="tab" aria-selected="false">models.py</button>
+                            <button type="button" class="code-tab font-mono text-xs px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 transition" data-code-tab="stack" role="tab" aria-selected="false">stack.json</button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 min-h-[235px]">
+<pre class="code-pane is-active font-mono text-xs sm:text-[13px] leading-7 overflow-x-auto" data-code-pane="views"><code><span class="text-purple-600 dark:text-purple-400">class</span> <span class="text-sky-600 dark:text-sky-400">DeveloperProfile</span>:
+    name = <span class="text-amber-600 dark:text-amber-300">"{{ profile.full_name }}"</span>
+    role = <span class="text-amber-600 dark:text-amber-300">"{{ profile.headline }}"</span>
+    backend = [<span class="text-amber-600 dark:text-amber-300">"Python"</span>, <span class="text-amber-600 dark:text-amber-300">"Django"</span>, <span class="text-amber-600 dark:text-amber-300">"SQLite"</span>]
+    frontend = [<span class="text-amber-600 dark:text-amber-300">"HTML"</span>, <span class="text-amber-600 dark:text-amber-300">"CSS"</span>, <span class="text-amber-600 dark:text-amber-300">"JS"</span>, <span class="text-amber-600 dark:text-amber-300">"Bootstrap"</span>]
+    cloud = [<span class="text-amber-600 dark:text-amber-300">"Firebase"</span>, <span class="text-amber-600 dark:text-amber-300">"Git &amp; GitHub"</span>, <span class="text-amber-600 dark:text-amber-300">"Netlify"</span>]
+
+    <span class="text-purple-600 dark:text-purple-400">def</span> <span class="text-emerald-600 dark:text-emerald-400">build</span>(self, idea):
+        <span class="text-purple-600 dark:text-purple-400">return</span> <span class="text-amber-600 dark:text-amber-300">f"Clean, responsive {idea}"</span></code></pre>
+
+<pre class="code-pane font-mono text-xs sm:text-[13px] leading-7 overflow-x-auto" data-code-pane="models"><code><span class="text-purple-600 dark:text-purple-400">from</span> django.db <span class="text-purple-600 dark:text-purple-400">import</span> models
+
+<span class="text-purple-600 dark:text-purple-400">class</span> <span class="text-sky-600 dark:text-sky-400">Project</span>(models.Model):
+    title = models.CharField(max_length=<span class="text-rose-600 dark:text-rose-400">140</span>)
+    tech_stack = models.CharField(max_length=<span class="text-rose-600 dark:text-rose-400">220</span>)
+    github_url = models.URLField(blank=<span class="text-purple-600 dark:text-purple-400">True</span>)
+    live_demo_url = models.URLField(blank=<span class="text-purple-600 dark:text-purple-400">True</span>)
+    is_published = models.BooleanField(default=<span class="text-purple-600 dark:text-purple-400">True</span>)</code></pre>
+
+<pre class="code-pane font-mono text-xs sm:text-[13px] leading-7 overflow-x-auto" data-code-pane="stack"><code>{
+  <span class="text-amber-600 dark:text-amber-300">"site"</span>: <span class="text-amber-600 dark:text-amber-300">"Gul E Nayab"</span>,
+  <span class="text-amber-600 dark:text-amber-300">"architecture"</span>: <span class="text-amber-600 dark:text-amber-300">"Django MVT + SQLite"</span>,
+  <span class="text-amber-600 dark:text-amber-300">"styling"</span>: <span class="text-amber-600 dark:text-amber-300">"Tailwind CSS"</span>,
+  <span class="text-amber-600 dark:text-amber-300">"admin_ready"</span>: <span class="text-purple-600 dark:text-purple-400">true</span>,
+  <span class="text-amber-600 dark:text-amber-300">"workflow"</span>: [<span class="text-amber-600 dark:text-amber-300">"Git"</span>, <span class="text-amber-600 dark:text-amber-300">"GitHub"</span>, <span class="text-amber-600 dark:text-amber-300">"Netlify"</span>]
+}</code></pre>
+                    </div>
+
+                    <div class="flex items-center justify-between px-5 py-3 border-t border-slate-200 dark:border-white/10 font-mono text-xs text-slate-600 dark:text-slate-400">
+                        <span class="inline-flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Django + SQLite Connected
+                            <span class="terminal-cursor" aria-hidden="true"></span>
+                        </span>
+                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Full Stack Ready</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

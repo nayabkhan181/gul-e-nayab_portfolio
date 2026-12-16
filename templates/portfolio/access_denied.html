@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Access Denied | Gul E Nayab{% endblock %}
+
+{% block content %}
+<section class="py-20 lg:py-28">
+    <div class="max-w-lg mx-auto px-4 sm:px-6 text-center">
+        <div class="rounded-3xl bg-white dark:bg-surface border border-rose-400/30 p-8 sm:p-10 shadow-2xl shadow-slate-900/10 dark:shadow-black/50">
+            <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-rose-500/15 text-rose-500 flex items-center justify-center">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+            </div>
+            <span class="inline-block font-mono text-xs uppercase tracking-widest text-rose-500 mb-2">403 &bull; Access Denied</span>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold mb-3">Administrator Access Required</h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-7 leading-relaxed">
+                This dashboard is private and restricted to authorized administrators only. Your account does not have permission to access this area.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="{% url 'portfolio:home' %}" class="inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-sm text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 transition">
+                    Back to Home
+                </a>
+                <form method="post" action="{% url 'portfolio:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="inline-flex items-center justify-center px-5 py-3 rounded-xl font-semibold text-sm border border-slate-300 dark:border-white/15 hover:border-emerald-400 transition">
+                        Sign Out
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

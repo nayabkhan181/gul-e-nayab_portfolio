@@ -1,0 +1,50 @@
+{% load static %}
+<!-- Portfolio Preloader Overlay -->
+<div
+    id="nkPreloader"
+    class="fixed inset-0 z-[9999] bg-[#050507] text-white flex flex-col items-center justify-center px-6 transition-all duration-500 ease-out"
+    role="status"
+    aria-live="polite"
+    aria-label="Loading portfolio"
+>
+    <div class="flex flex-col items-center text-center max-w-sm w-full">
+        <!-- Circular Logo Centerpiece -->
+        <div class="preloader-avatar-wrap relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-emerald-400 via-cyan-400 to-amber-400 shadow-2xl shadow-emerald-500/20 mb-5">
+            <div class="w-full h-full rounded-full overflow-hidden bg-[#050507] flex items-center justify-center p-3">
+                <img
+                    src="{% static 'images/nk-logo.png' %}"
+                    alt="{{ profile.full_name|default:'Nayab Khan' }} Logo"
+                    class="w-full h-full object-contain select-none"
+                >
+            </div>
+        </div>
+
+        <!-- Name -->
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+            {{ profile.full_name|default:"Nayab Khan" }}
+        </h2>
+
+        <!-- Three Animated Loading Dots -->
+        <div class="preloader-dots flex items-center justify-center gap-2 my-2" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Loading Text -->
+        <p class="font-mono text-[11px] sm:text-xs tracking-[0.24em] uppercase text-emerald-400 mt-1 mb-5">
+            LOADING PORTFOLIO...
+        </p>
+
+        <!-- Smooth Animated Progress Bar -->
+        <div class="w-56 sm:w-64 h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div
+                id="nkPreloaderBar"
+                class="preloader-bar h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400 transition-[width] duration-300 ease-out"
+            ></div>
+        </div>
+    </div>
+</div>
+<noscript>
+    <style>#nkPreloader { display: none !important; }</style>
+</noscript>

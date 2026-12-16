@@ -1,0 +1,80 @@
+<header id="siteHeader" class="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-surface/80 border-b border-slate-200/80 dark:border-white/10 transition-shadow duration-300">
+    <nav class="max-w-[1180px] mx-auto px-4 sm:px-6 py-3.5" aria-label="Main navigation">
+        <div class="flex items-center justify-between gap-4">
+            <a class="inline-flex items-center gap-3 group" href="{% url 'portfolio:home' %}#home">
+                {% include 'portfolio/partials/_logo.html' %}
+                <span class="flex flex-col leading-tight">
+                    <strong class="font-display text-base font-bold text-slate-900 dark:text-slate-100">Gul E Nayab</strong>
+                    <small class="font-mono text-[11px] text-slate-500 dark:text-slate-400">{{ profile.headline }}</small>
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <ul class="hidden lg:flex items-center gap-1">
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="{% url 'portfolio:home' %}#home">Home</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="{% url 'portfolio:home' %}#about">About</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="{% url 'portfolio:home' %}#skills">Skills</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="{% url 'portfolio:home' %}#projects">Projects</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="{% url 'portfolio:home' %}#education">Education</a></li>
+                <li><a class="nk-nav-link px-3 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="{% url 'portfolio:home' %}#services">Services</a></li>
+                <li><a class="nk-nav-link px-3 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="{% url 'portfolio:home' %}#cv">CV</a></li>
+                <li><a class="nk-nav-link px-3 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="{% url 'portfolio:home' %}#contact">Contact</a></li>
+            </ul>
+
+            <!-- Actions + Mobile Toggle -->
+            <div class="flex items-center gap-2.5">
+                <button
+                    type="button"
+                    data-theme-toggle
+                    class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-800 dark:text-slate-100 hover:border-emerald-400/50 hover:-translate-y-0.5 transition"
+                    aria-label="Toggle color theme"
+                    title="Switch theme"
+                >
+                    <!-- Sun shown in dark mode -->
+                    <span class="hidden dark:inline-flex" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                    </span>
+                    <!-- Moon shown in light mode -->
+                    <span class="inline-flex dark:hidden" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </span>
+                </button>
+
+                <a href="{% url 'portfolio:home' %}#contact" class="hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-semibold text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-md shadow-emerald-500/20 hover:-translate-y-0.5 transition">
+                    Hire Me
+                </a>
+
+                <button
+                    type="button"
+                    id="mobileMenuBtn"
+                    class="lg:hidden inline-flex flex-col items-center justify-center gap-1.5 w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface px-2.5"
+                    aria-controls="mobileNavDrawer"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                >
+                    <span class="block w-full h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+                    <span class="block w-full h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+                    <span class="block w-full h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileNavDrawer" class="hidden lg:hidden pt-4 pb-2 border-t border-slate-200/80 dark:border-white/10 mt-3">
+            <ul class="flex flex-col gap-1">
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="{% url 'portfolio:home' %}#home">Home</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="{% url 'portfolio:home' %}#about">About</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="{% url 'portfolio:home' %}#skills">Skills</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="{% url 'portfolio:home' %}#projects">Projects</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="{% url 'portfolio:home' %}#education">Education</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="{% url 'portfolio:home' %}#services">Services</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="{% url 'portfolio:home' %}#cv">CV</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="{% url 'portfolio:home' %}#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>

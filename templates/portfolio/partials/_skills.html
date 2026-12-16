@@ -1,0 +1,39 @@
+<section id="skills" class="py-16 lg:py-24">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 reveal">
+            <div>
+                <span class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">02 / Technical Skills</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">Tools &amp; technologies I build with.</h2>
+                <div class="section-accent-line" aria-hidden="true"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter skills by category">
+                <button type="button" class="filter-pill is-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-skill-filter="all">All Skills</button>
+                <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-skill-filter="backend">Backend</button>
+                <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-skill-filter="frontend">Frontend</button>
+                <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-skill-filter="cloud_tools">Cloud &amp; Workflow</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {% for skill in skills %}
+                <article class="skill-card spotlight-card reveal rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300" data-skill-category="{{ skill.category }}">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="skill-icon-wrap w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10" data-icon="{{ skill.icon_key }}">
+                            {% include 'portfolio/partials/_skill_icon.html' with icon_key=skill.icon_key %}
+                        </div>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-elevated text-slate-500 dark:text-slate-400">
+                            {{ skill.get_category_display }}
+                        </span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-1.5">{{ skill.name }}</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{{ skill.description }}</p>
+                </article>
+            {% empty %}
+                <div class="col-span-full p-8 rounded-2xl bg-white dark:bg-surface border border-dashed border-slate-300 dark:border-white/15 text-center text-slate-500">
+                    <p>Technical skills are being updated.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
