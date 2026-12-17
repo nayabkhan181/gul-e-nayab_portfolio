@@ -1,0 +1,1610 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gul E Nayab — AI Django Full Stack Web Developer. Building reliable, clean, and responsive web applications from SQLite database models to interactive frontend interfaces.">
+    <title>Gul E Nayab | Gul E Nayab — AI Django Full Stack Web Developer</title>
+
+    <!-- Prevent theme flash before Tailwind renders -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('nk-theme');
+            const isLight = savedTheme === 'light';
+            document.documentElement.classList.toggle('dark', !isLight);
+            document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+        })();
+    </script>
+
+    <!-- Google Fonts: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'system-ui', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#080c14',
+                        surface: '#0f1624',
+                        elevated: '#151e30',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Custom Animations & Ambient Grid Helpers -->
+    <link rel="stylesheet" href="static/css/style.css?v=13">
+</head>
+<body class="min-h-screen bg-[#f5f6f2] text-slate-900 dark:bg-obsidian dark:text-slate-100 font-sans antialiased overflow-x-hidden transition-colors duration-300 relative">
+    
+    
+<!-- Portfolio Preloader Overlay -->
+<div
+    id="nkPreloader"
+    class="fixed inset-0 z-[9999] bg-[#050507] text-white flex flex-col items-center justify-center px-6 transition-all duration-500 ease-out"
+    role="status"
+    aria-live="polite"
+    aria-label="Loading portfolio"
+>
+    <div class="flex flex-col items-center text-center max-w-sm w-full">
+        <!-- Circular Logo Centerpiece -->
+        <div class="preloader-avatar-wrap relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-emerald-400 via-cyan-400 to-amber-400 shadow-2xl shadow-emerald-500/20 mb-5">
+            <div class="w-full h-full rounded-full overflow-hidden bg-[#050507] flex items-center justify-center p-3">
+                <img
+                    src="static/images/gn-logo.png"
+                    alt="Gul E Nayab Logo"
+                    class="w-full h-full object-contain select-none"
+                >
+            </div>
+        </div>
+
+        <!-- Name -->
+        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+            Gul E Nayab
+        </h2>
+
+        <!-- Three Animated Loading Dots -->
+        <div class="preloader-dots flex items-center justify-center gap-2 my-2" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Loading Text -->
+        <p class="font-mono text-[11px] sm:text-xs tracking-[0.24em] uppercase text-emerald-400 mt-1 mb-5">
+            LOADING PORTFOLIO...
+        </p>
+
+        <!-- Smooth Animated Progress Bar -->
+        <div class="w-56 sm:w-64 h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div
+                id="nkPreloaderBar"
+                class="preloader-bar h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400 transition-[width] duration-300 ease-out"
+            ></div>
+        </div>
+    </div>
+</div>
+<noscript>
+    <style>#nkPreloader { display: none !important; }</style>
+</noscript>
+
+
+    <!-- Top Scroll Progress Indicator -->
+    <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] w-0 z-[60] bg-gradient-to-r from-emerald-400 via-teal-400 to-amber-400 pointer-events-none" aria-hidden="true"></div>
+    <!-- Multi-Layer Animated Background -->
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="bg-aurora"></div>
+        <div class="ambient-orb-emerald"></div>
+        <div class="ambient-orb-cyan"></div>
+        <div class="ambient-orb-amber"></div>
+        <div class="ambient-grid"></div>
+        <div class="bg-light-beam"></div>
+        <canvas id="bgParticlesCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    </div>
+
+    <header id="siteHeader" class="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-surface/80 border-b border-slate-200/80 dark:border-white/10 transition-shadow duration-300">
+    <nav class="max-w-[1180px] mx-auto px-4 sm:px-6 py-3.5" aria-label="Main navigation">
+        <div class="flex items-center justify-between gap-4">
+            <a class="inline-flex items-center gap-3 group" href="#home">
+                
+<span class="nk-personal-logo inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+    
+    <img
+        src="static/images/gn-logo.jpg"
+        alt="Nayab Khan Logo"
+        class="h-10 sm:h-11 w-auto rounded-xl object-contain select-none"
+    >
+    
+</span>
+
+                <span class="flex flex-col leading-tight">
+                    <strong class="font-display text-base font-bold text-slate-900 dark:text-slate-100">Gul E Nayab</strong>
+                    <small class="font-mono text-[11px] text-slate-500 dark:text-slate-400">AI Django Full Stack Web Developer</small>
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <ul class="hidden lg:flex items-center gap-1">
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="#home">Home</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="#about">About</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="#skills">Skills</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="#projects">Projects</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="#education">Education</a></li>
+                <li><a class="nk-nav-link px-3 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="#services">Services</a></li>
+                <li><a class="nk-nav-link px-3 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="#cv">CV</a></li>
+                <li><a class="nk-nav-link px-3 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="#contact">Contact</a></li>
+            </ul>
+
+            <!-- Actions + Mobile Toggle -->
+            <div class="flex items-center gap-2.5">
+                <button
+                    type="button"
+                    data-theme-toggle
+                    class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-800 dark:text-slate-100 hover:border-emerald-400/50 hover:-translate-y-0.5 transition"
+                    aria-label="Toggle color theme"
+                    title="Switch theme"
+                >
+                    <!-- Sun shown in dark mode -->
+                    <span class="hidden dark:inline-flex" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                    </span>
+                    <!-- Moon shown in light mode -->
+                    <span class="inline-flex dark:hidden" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </span>
+                </button>
+
+                <a href="#contact" class="hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-semibold text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-md shadow-emerald-500/20 hover:-translate-y-0.5 transition">
+                    Hire Me
+                </a>
+
+                <button
+                    type="button"
+                    id="mobileMenuBtn"
+                    class="lg:hidden inline-flex flex-col items-center justify-center gap-1.5 w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface px-2.5"
+                    aria-controls="mobileNavDrawer"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                >
+                    <span class="block w-full h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+                    <span class="block w-full h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+                    <span class="block w-full h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileNavDrawer" class="hidden lg:hidden pt-4 pb-2 border-t border-slate-200/80 dark:border-white/10 mt-3">
+            <ul class="flex flex-col gap-1">
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="#home">Home</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="#about">About</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="#skills">Skills</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="#projects">Projects</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="#education">Education</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="#services">Services</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="#cv">CV</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+
+    <main id="top">
+        
+    <section id="home" class="py-16 lg:py-24">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7">
+                <div class="hero-anim inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6 shadow-sm" style="--hero-delay: 0ms">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <span>Open to Full-Stack Opportunities &amp; Freelance Projects</span>
+                </div>
+
+                <h1 class="hero-anim font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-extrabold leading-[1.08] tracking-tight mb-5" style="--hero-delay: 90ms">
+                    Hi, I'm <span class="hero-gradient-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400 bg-clip-text text-transparent">Gul E Nayab</span><br>
+                    <span class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-600 dark:text-slate-400 inline-flex flex-wrap items-center gap-x-1">
+                        <span id="heroTypewriter" data-roles="AI Django Full Stack Web Developer|Python &amp; SQLite Backend Engineer|Responsive Tailwind &amp; JS Builder|Firebase &amp; Netlify Developer">AI Django Full Stack Web Developer</span>
+                        <span class="typewriter-caret" aria-hidden="true">|</span>
+                    </span>
+                </h1>
+
+                <p class="hero-anim text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mb-8 leading-relaxed" style="--hero-delay: 180ms">
+                    Building reliable, clean, and responsive web applications from SQLite database models to interactive frontend interfaces.
+                </p>
+
+                <div class="hero-anim flex flex-wrap items-center gap-3.5 mb-9" style="--hero-delay: 260ms">
+                    <a href="#projects" class="btn-shine inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-lg shadow-emerald-500/25 hover:-translate-y-0.5 hover:shadow-emerald-500/35 transition">
+                        <span>Explore My Projects</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-semibold text-sm border border-slate-300 dark:border-white/15 text-slate-800 dark:text-slate-100 hover:border-emerald-400 hover:bg-emerald-500/10 hover:-translate-y-0.5 transition">
+                        Contact Me
+                    </a>
+                    
+                </div>
+
+                <div class="hero-anim flex flex-wrap items-center gap-2.5" style="--hero-delay: 340ms" aria-label="Core stack">
+                    <span class="font-mono text-xs uppercase tracking-wider text-slate-500 mr-1">Core Stack</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">Python</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">Django</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">Tailwind CSS</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">JavaScript</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">Firebase</span>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:-translate-y-0.5 hover:border-emerald-400/60 transition">SQLite</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 hero-anim" style="--hero-delay: 220ms">
+                <div class="hero-code-float rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 overflow-hidden shadow-2xl shadow-slate-900/10 dark:shadow-black/40" aria-label="Developer architecture preview">
+                    <div class="flex items-center justify-between gap-3 px-4 py-3 bg-slate-100 dark:bg-elevated border-b border-slate-200 dark:border-white/10">
+                        <div class="flex gap-1.5" aria-hidden="true">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500/85"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500/85"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/85"></span>
+                        </div>
+                        <div class="flex gap-1" role="tablist" aria-label="Code preview tabs">
+                            <button type="button" class="code-tab is-active font-mono text-xs px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 transition" data-code-tab="views" role="tab" aria-selected="true">views.py</button>
+                            <button type="button" class="code-tab font-mono text-xs px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 transition" data-code-tab="models" role="tab" aria-selected="false">models.py</button>
+                            <button type="button" class="code-tab font-mono text-xs px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 transition" data-code-tab="stack" role="tab" aria-selected="false">stack.json</button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 min-h-[235px]">
+<pre class="code-pane is-active font-mono text-xs sm:text-[13px] leading-7 overflow-x-auto" data-code-pane="views"><code><span class="text-purple-600 dark:text-purple-400">class</span> <span class="text-sky-600 dark:text-sky-400">DeveloperProfile</span>:
+    name = <span class="text-amber-600 dark:text-amber-300">"Gul E Nayab"</span>
+    role = <span class="text-amber-600 dark:text-amber-300">"AI Django Full Stack Web Developer"</span>
+    backend = [<span class="text-amber-600 dark:text-amber-300">"Python"</span>, <span class="text-amber-600 dark:text-amber-300">"Django"</span>, <span class="text-amber-600 dark:text-amber-300">"SQLite"</span>]
+    frontend = [<span class="text-amber-600 dark:text-amber-300">"HTML"</span>, <span class="text-amber-600 dark:text-amber-300">"CSS"</span>, <span class="text-amber-600 dark:text-amber-300">"JS"</span>, <span class="text-amber-600 dark:text-amber-300">"Bootstrap"</span>]
+    cloud = [<span class="text-amber-600 dark:text-amber-300">"Firebase"</span>, <span class="text-amber-600 dark:text-amber-300">"Git &amp; GitHub"</span>, <span class="text-amber-600 dark:text-amber-300">"Netlify"</span>]
+
+    <span class="text-purple-600 dark:text-purple-400">def</span> <span class="text-emerald-600 dark:text-emerald-400">build</span>(self, idea):
+        <span class="text-purple-600 dark:text-purple-400">return</span> <span class="text-amber-600 dark:text-amber-300">f"Clean, responsive {idea}"</span></code></pre>
+
+<pre class="code-pane font-mono text-xs sm:text-[13px] leading-7 overflow-x-auto" data-code-pane="models"><code><span class="text-purple-600 dark:text-purple-400">from</span> django.db <span class="text-purple-600 dark:text-purple-400">import</span> models
+
+<span class="text-purple-600 dark:text-purple-400">class</span> <span class="text-sky-600 dark:text-sky-400">Project</span>(models.Model):
+    title = models.CharField(max_length=<span class="text-rose-600 dark:text-rose-400">140</span>)
+    tech_stack = models.CharField(max_length=<span class="text-rose-600 dark:text-rose-400">220</span>)
+    github_url = models.URLField(blank=<span class="text-purple-600 dark:text-purple-400">True</span>)
+    live_demo_url = models.URLField(blank=<span class="text-purple-600 dark:text-purple-400">True</span>)
+    is_published = models.BooleanField(default=<span class="text-purple-600 dark:text-purple-400">True</span>)</code></pre>
+
+<pre class="code-pane font-mono text-xs sm:text-[13px] leading-7 overflow-x-auto" data-code-pane="stack"><code>{
+  <span class="text-amber-600 dark:text-amber-300">"site"</span>: <span class="text-amber-600 dark:text-amber-300">"Gul E Nayab"</span>,
+  <span class="text-amber-600 dark:text-amber-300">"architecture"</span>: <span class="text-amber-600 dark:text-amber-300">"Django MVT + SQLite"</span>,
+  <span class="text-amber-600 dark:text-amber-300">"styling"</span>: <span class="text-amber-600 dark:text-amber-300">"Tailwind CSS"</span>,
+  <span class="text-amber-600 dark:text-amber-300">"admin_ready"</span>: <span class="text-purple-600 dark:text-purple-400">true</span>,
+  <span class="text-amber-600 dark:text-amber-300">"workflow"</span>: [<span class="text-amber-600 dark:text-amber-300">"Git"</span>, <span class="text-amber-600 dark:text-amber-300">"GitHub"</span>, <span class="text-amber-600 dark:text-amber-300">"Netlify"</span>]
+}</code></pre>
+                    </div>
+
+                    <div class="flex items-center justify-between px-5 py-3 border-t border-slate-200 dark:border-white/10 font-mono text-xs text-slate-600 dark:text-slate-400">
+                        <span class="inline-flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Django + SQLite Connected
+                            <span class="terminal-cursor" aria-hidden="true"></span>
+                        </span>
+                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Full Stack Ready</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    
+<section id="about" class="py-16 lg:py-24">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="mb-10 reveal">
+            <span class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">01 / About Me</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight max-w-2xl">
+                Crafting full-stack web experiences with structure and clarity.
+            </h2>
+            <div class="section-accent-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-5 reveal">
+                <div class="h-full rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/30">
+                    
+                        <div class="flex items-center gap-4 pb-6 mb-6 border-b border-slate-200 dark:border-white/10">
+                            <div class="w-20 h-[74px] shrink-0 rounded-2xl flex items-center justify-center bg-[#080c14]/90 border border-cyan-400/25 p-2 shadow-sm">
+                                <img
+                                    src="static/images/gn-logo.png"
+                                    alt="Gul E Nayab Logo"
+                                    class="w-full h-full object-contain select-none"
+                                >
+                            </div>
+                            <div>
+                                <h3 class="font-display text-xl font-bold mb-0.5">Gul E Nayab</h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mb-1.5">AI Django Full Stack Web Developer</p>
+                                
+                                    <span class="inline-block font-mono text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Azad Kashmir</span>
+                                
+                            </div>
+                        </div>
+                    
+
+                    <div class="grid gap-3">
+                        <div class="flex items-center justify-between gap-4 px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                            <span class="font-mono text-xs uppercase text-slate-500">Architecture</span>
+                            <span class="text-sm font-semibold text-right">Django MVT &amp; SQLite</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-4 px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                            <span class="font-mono text-xs uppercase text-slate-500">Frontend</span>
+                            <span class="text-sm font-semibold text-right">HTML, CSS, JS, Bootstrap</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-4 px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                            <span class="font-mono text-xs uppercase text-slate-500">Workflow</span>
+                            <span class="text-sm font-semibold text-right">Firebase, Git/GitHub, Netlify</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 reveal">
+                <div class="h-full rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/30">
+                    <p class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-3 leading-relaxed">
+                        Hi, I&#x27;m Gul E Nayab — a Django Full Stack Web Developer dedicated to writing clean, maintainable Python code and crafting intuitive web experiences.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 mb-7 leading-relaxed">
+                        I build full-stack web solutions powered by Python and Django on the backend, paired with semantic HTML, modern CSS, JavaScript, and Bootstrap on the frontend. I also integrate Firebase services, manage codebases with Git &amp; GitHub, and deploy static frontends seamlessly on Netlify.
+                    </p>
+
+                    <div class="grid gap-4">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                            <div class="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-base mb-1">Clean Backend Logic</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">Structured Django models, validated forms, and custom admin dashboards built for real-world maintainability.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                            <div class="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-base mb-1">Responsive Interfaces</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">Modern layouts using HTML, CSS, JavaScript, and Bootstrap that adapt smoothly across mobile and desktop.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                            <div class="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-base mb-1">Modern Cloud &amp; Git Workflow</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">Organized collaboration with Git &amp; GitHub, Firebase integrations, and smooth Netlify static deployments.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="skills" class="py-16 lg:py-24">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 reveal">
+            <div>
+                <span class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">02 / Technical Skills</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">Tools &amp; technologies I build with.</h2>
+                <div class="section-accent-line" aria-hidden="true"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter skills by category">
+                <button type="button" class="filter-pill is-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-skill-filter="all">All Skills</button>
+                <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-skill-filter="backend">Backend</button>
+                <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-skill-filter="frontend">Frontend</button>
+                <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-skill-filter="cloud_tools">Cloud &amp; Workflow</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            
+                <article class="skill-card spotlight-card reveal rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300" data-skill-category="backend">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="skill-icon-wrap w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10" data-icon="python">
+                            
+<svg viewBox="0 0 24 24" class="skill-svg skill-svg--python" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3c-3.5 0-4.5 1.5-4.5 3.5V9h5v1H6.5C4.5 10 3 11.5 3 14.5S4.5 19 6.5 19H8v-2.5c0-1.8 1.4-3.2 3.2-3.2h4.3c1.4 0 2.5-1.1 2.5-2.5V6.5C18 4.5 16 3 12 3Z"/>
+    <path d="M12 21c3.5 0 4.5-1.5 4.5-3.5V15h-5v-1h6c2 0 3.5-1.5 3.5-4.5S19.5 5 17.5 5H16v2.5c0 1.8-1.4 3.2-3.2 3.2H8.5C7.1 10.7 6 11.8 6 13.2v4.3C6 19.5 8 21 12 21Z"/>
+    <circle cx="10" cy="6.2" r="0.8" fill="currentColor" stroke="none"/>
+    <circle cx="14" cy="17.8" r="0.8" fill="currentColor" stroke="none"/>
+</svg>
+
+
+                        </div>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-elevated text-slate-500 dark:text-slate-400">
+                            Backend &amp; Core
+                        </span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-1.5">Python</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Clean object-oriented programming, scripting, and backend logic.</p>
+                </article>
+            
+                <article class="skill-card spotlight-card reveal rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300" data-skill-category="backend">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="skill-icon-wrap w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10" data-icon="django">
+                            
+<svg viewBox="0 0 24 24" class="skill-svg skill-svg--django" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="4"/>
+    <path d="M10.5 7v8.2a2.5 2.5 0 0 1-2.5 2.5 2.2 2.2 0 0 1-2-1.2 2.3 2.3 0 0 1 2-3.3h2.5"/>
+    <path d="M14.5 10.5v4.8c0 1.7-.7 2.8-2 3.4"/>
+    <circle cx="14.5" cy="7.5" r="0.9" fill="currentColor" stroke="none"/>
+</svg>
+
+
+                        </div>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-elevated text-slate-500 dark:text-slate-400">
+                            Backend &amp; Core
+                        </span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-1.5">Django</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">MVT architecture, ORM models, Admin customization, auth, and forms.</p>
+                </article>
+            
+                <article class="skill-card spotlight-card reveal rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300" data-skill-category="frontend">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="skill-icon-wrap w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10" data-icon="html">
+                            
+<svg viewBox="0 0 24 24" class="skill-svg skill-svg--html" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 3h16l-1.5 15.2L12 21l-6.5-2.8L4 3Z"/>
+    <path d="M16 7.5H8l.4 4h7.2l-.6 4.5-3 .9-3-.9-.2-2"/>
+</svg>
+
+
+                        </div>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-elevated text-slate-500 dark:text-slate-400">
+                            Frontend &amp; UI
+                        </span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-1.5">HTML</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Semantic, accessible markup structured for SEO and maintainability.</p>
+                </article>
+            
+                <article class="skill-card spotlight-card reveal rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300" data-skill-category="frontend">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="skill-icon-wrap w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10" data-icon="css">
+                            
+<svg viewBox="0 0 24 24" class="skill-svg skill-svg--css" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 3h16l-1.5 15.2L12 21l-6.5-2.8L4 3Z"/>
+    <path d="M8 7.5h8l-.5 4H9.2l.3 2.7 2.5.8 2.5-.8.2-1.7"/>
+</svg>
+
+
+                        </div>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-elevated text-slate-500 dark:text-slate-400">
+                            Frontend &amp; UI
+                        </span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-1.5">CSS</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Responsive Grid/Flexbox layouts, custom properties, and smooth animations.</p>
+                </article>
+            
+                <article class="skill-card spotlight-card reveal rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300" data-skill-category="frontend">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="skill-icon-wrap w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10" data-icon="javascript">
+                            
+<svg viewBox="0 0 24 24" class="skill-svg skill-svg--js" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="3"/>
+    <path d="M10.5 10.5v5.3a1.7 1.7 0 0 1-3 .9"/>
+    <path d="M17.2 11.4a2 2 0 0 0-2.6-.7c-1 .4-1.3 1.7-.3 2.3l1.8.9c1 .5.9 2-.3 2.4a2.2 2.2 0 0 1-2.6-.9"/>
+</svg>
+
+
+                        </div>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-elevated text-slate-500 dark:text-slate-400">
+                            Frontend &amp; UI
+                        </span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-1.5">JavaScript</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">DOM manipulation, async fetch workflows, and interactive UI logic.</p>
+                </article>
+            
+                <article class="skill-card spotlight-card reveal rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300" data-skill-category="frontend">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="skill-icon-wrap w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10" data-icon="bootstrap">
+                            
+<svg viewBox="0 0 24 24" class="skill-svg skill-svg--bootstrap" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M6.5 4h11A2.5 2.5 0 0 1 20 6.5v3c0 1.2 1 2 1.8 2.5-.8.5-1.8 1.3-1.8 2.5v3A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-3c0-1.2-1-2-1.8-2.5.8-.5 1.8-1.3 1.8-2.5v-3A2.5 2.5 0 0 1 6.5 4Z"/>
+    <path d="M9.5 8h3.3a2 2 0 0 1 0 4H9.5V8Zm0 4h3.6a2.1 2.1 0 0 1 0 4.2H9.5V12Z"/>
+</svg>
+
+
+                        </div>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-elevated text-slate-500 dark:text-slate-400">
+                            Frontend &amp; UI
+                        </span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-1.5">Bootstrap</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Rapid mobile-first responsive grids, components, and clean utility styling.</p>
+                </article>
+            
+                <article class="skill-card spotlight-card reveal rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300" data-skill-category="cloud_tools">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="skill-icon-wrap w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10" data-icon="firebase">
+                            
+<svg viewBox="0 0 24 24" class="skill-svg skill-svg--firebase" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 17.5 7.5 4l4 5.5 3-4L19 17.5 12 21l-7-3.5Z"/>
+    <path d="M5 17.5 14.5 5.5"/>
+</svg>
+
+
+                        </div>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-elevated text-slate-500 dark:text-slate-400">
+                            Cloud, Hosting &amp; Workflow
+                        </span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-1.5">Firebase</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Authentication, Firestore real-time data, and cloud app integration.</p>
+                </article>
+            
+                <article class="skill-card spotlight-card reveal rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300" data-skill-category="cloud_tools">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="skill-icon-wrap w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10" data-icon="git">
+                            
+<svg viewBox="0 0 24 24" class="skill-svg skill-svg--git" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="6" cy="6" r="2.2"/>
+    <circle cx="18" cy="8" r="2.2"/>
+    <circle cx="6" cy="18" r="2.2"/>
+    <path d="M6 8.2v7.6"/>
+    <path d="M18 10.2c0 3.5-4.5 4.3-12 4.3"/>
+</svg>
+
+
+                        </div>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-elevated text-slate-500 dark:text-slate-400">
+                            Cloud, Hosting &amp; Workflow
+                        </span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-1.5">Git &amp; GitHub</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Version control, branching workflows, pull requests, and collaboration.</p>
+                </article>
+            
+                <article class="skill-card spotlight-card reveal rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300" data-skill-category="cloud_tools">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="skill-icon-wrap w-12 h-12 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10" data-icon="netlify">
+                            
+<svg viewBox="0 0 24 24" class="skill-svg skill-svg--netlify" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 2.5 21.5 12 12 21.5 2.5 12 12 2.5Z"/>
+    <path d="M7.5 12h9M12 7.5v9"/>
+</svg>
+
+
+                        </div>
+                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-elevated text-slate-500 dark:text-slate-400">
+                            Cloud, Hosting &amp; Workflow
+                        </span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-1.5">Netlify</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Fast continuous deployment and hosting for modern frontend sites.</p>
+                </article>
+            
+        </div>
+    </div>
+</section>
+
+    <section id="projects" class="py-16 lg:py-24">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 reveal">
+            <div>
+                <span class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">03 / My Projects</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">Selected work &amp; featured projects.</h2>
+                <div class="section-accent-line" aria-hidden="true"></div>
+                <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-2xl text-sm sm:text-base">
+                    Explore full-stack, backend, and frontend projects built with Python, Django, and modern web technologies.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+                <button type="button" class="filter-pill is-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-project-filter="all">All</button>
+                
+                    <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-project-filter="fullstack">Full Stack</button>
+                
+                    <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-project-filter="backend">Backend / Django</button>
+                
+                    <button type="button" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-600 dark:text-slate-400 transition" data-project-filter="frontend">Frontend UI</button>
+                
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid">
+            
+                <div class="project-col reveal" data-project-category="fullstack">
+                    <article class="spotlight-card h-full flex flex-col rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 overflow-hidden hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-2xl hover:shadow-slate-900/10 dark:hover:shadow-black/40 transition duration-300">
+                        <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-200 dark:border-white/10 bg-slate-900/5 dark:bg-black/30">
+                            
+                                <img src="media/projects/ludo-royal-arena.png" alt="Full Stack Django Web Application (Slot 1)" loading="lazy" class="w-full h-full object-cover object-top block transition-transform duration-500 hover:scale-[1.03]">
+                            
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="font-mono text-xs uppercase text-emerald-600 dark:text-emerald-400">Full Stack</span>
+                                <a href="projects/full-stack-django-web-app-slot/index.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 transition">
+                                    <span>Details</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+
+                            <h3 class="font-display text-lg font-bold mb-2.5">
+                                <a href="projects/full-stack-django-web-app-slot/index.html" class="hover:text-emerald-500 dark:hover:text-emerald-400 transition">Full Stack Django Web Application (Slot 1)</a>
+                            </h3>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">Starter project slot ready for your real Django full-stack application. Edit title, description, screenshot, and real GitHub/Live Demo links in Django Admin.</p>
+
+                            <div class="flex flex-wrap gap-1.5 mt-auto">
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">Python</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">Django</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">SQLite</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">HTML</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">CSS</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">Bootstrap</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">JavaScript</span>
+                                
+                            </div>
+                        </div>
+
+                        
+                            <div class="px-6 py-4 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-2.5">
+                                
+                                    <a href="https://github.com/nayabkhan181/Ludo-Royal-Arena" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-white/15 hover:border-emerald-400 hover:bg-emerald-500/10 transition">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>
+                                        </svg>
+                                        <span>GitHub</span>
+                                    </a>
+                                
+
+                                
+                            </div>
+                        
+                    </article>
+                </div>
+            
+                <div class="project-col reveal" data-project-category="backend">
+                    <article class="spotlight-card h-full flex flex-col rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 overflow-hidden hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-2xl hover:shadow-slate-900/10 dark:hover:shadow-black/40 transition duration-300">
+                        <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-200 dark:border-white/10 bg-slate-900/5 dark:bg-black/30">
+                            
+                                <img src="media/projects/bank-management-system.png" alt="Django Backend &amp; Firebase Integration (Slot 2)" loading="lazy" class="w-full h-full object-cover object-top block transition-transform duration-500 hover:scale-[1.03]">
+                            
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="font-mono text-xs uppercase text-emerald-600 dark:text-emerald-400">Backend / Django</span>
+                                <a href="projects/django-firebase-integration-slot/index.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 transition">
+                                    <span>Details</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+
+                            <h3 class="font-display text-lg font-bold mb-2.5">
+                                <a href="projects/django-firebase-integration-slot/index.html" class="hover:text-emerald-500 dark:hover:text-emerald-400 transition">Django Backend &amp; Firebase Integration (Slot 2)</a>
+                            </h3>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">Starter slot reserved for a backend-focused or Firebase-connected project. Update with your real repository and live deployment URL from Django Admin.</p>
+
+                            <div class="flex flex-wrap gap-1.5 mt-auto">
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">Python</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">Django</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">Firebase</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">Git &amp; GitHub</span>
+                                
+                            </div>
+                        </div>
+
+                        
+                            <div class="px-6 py-4 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-2.5">
+                                
+                                    <a href="https://github.com/nayabkhan181/bank_management_system" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-white/15 hover:border-emerald-400 hover:bg-emerald-500/10 transition">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>
+                                        </svg>
+                                        <span>GitHub</span>
+                                    </a>
+                                
+
+                                
+                                    <a href="https://app.netlify.com/projects/bank-management-system-rug0/overview" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-sm hover:-translate-y-0.5 transition">
+                                        <span>Live Demo</span>
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
+                                        </svg>
+                                    </a>
+                                
+                            </div>
+                        
+                    </article>
+                </div>
+            
+                <div class="project-col reveal" data-project-category="frontend">
+                    <article class="spotlight-card h-full flex flex-col rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 overflow-hidden hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-2xl hover:shadow-slate-900/10 dark:hover:shadow-black/40 transition duration-300">
+                        <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-200 dark:border-white/10 bg-slate-900/5 dark:bg-black/30">
+                            
+                                <img src="media/projects/corvit-website.png" alt="Responsive Frontend Showcase on Netlify (Slot 3)" loading="lazy" class="w-full h-full object-cover object-top block transition-transform duration-500 hover:scale-[1.03]">
+                            
+                        </div>
+
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="font-mono text-xs uppercase text-emerald-600 dark:text-emerald-400">Frontend UI</span>
+                                <a href="projects/responsive-frontend-netlify-slot/index.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 transition">
+                                    <span>Details</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+
+                            <h3 class="font-display text-lg font-bold mb-2.5">
+                                <a href="projects/responsive-frontend-netlify-slot/index.html" class="hover:text-emerald-500 dark:hover:text-emerald-400 transition">Responsive Frontend Showcase on Netlify (Slot 3)</a>
+                            </h3>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">Starter slot for a modern responsive frontend project deployed on Netlify. Replace with your real project details and live link anytime.</p>
+
+                            <div class="flex flex-wrap gap-1.5 mt-auto">
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">HTML</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">CSS</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">JavaScript</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">Bootstrap</span>
+                                
+                                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300">Netlify</span>
+                                
+                            </div>
+                        </div>
+
+                        
+                            <div class="px-6 py-4 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-2.5">
+                                
+                                    <a href="https://github.com/nayabkhan181/corvit_Rwp_dummy_website" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-white/15 hover:border-emerald-400 hover:bg-emerald-500/10 transition">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>
+                                        </svg>
+                                        <span>GitHub</span>
+                                    </a>
+                                
+
+                                
+                                    <a href="https://app.netlify.com/projects/corvit-rwp-dummy-website/overview" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-sm hover:-translate-y-0.5 transition">
+                                        <span>Live Demo</span>
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
+                                        </svg>
+                                    </a>
+                                
+                            </div>
+                        
+                    </article>
+                </div>
+            
+        </div>
+    </div>
+</section>
+
+    <section id="education" class="py-16 lg:py-24">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="mb-10 reveal">
+            <span class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">04 / Education &amp; Certifications</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">Academic foundation &amp; continuous learning.</h2>
+            <div class="section-accent-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="reveal">
+                <div class="h-full rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 sm:p-7">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-10 h-10 rounded-xl inline-flex items-center justify-center bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                            </svg>
+                        </span>
+                        <h3 class="font-display text-xl font-bold">Education</h3>
+                    </div>
+
+                    <div class="grid gap-4">
+                        
+                            <article class="p-5 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400">2023-2027</span>
+                                </div>
+                                <h4 class="font-display text-base font-bold mb-1">Software Engineering</h4>
+                                <p class="text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2">University of Poonch Rawalakot</p>
+                                
+                                    <p class="text-sm text-slate-600 dark:text-slate-400">Currently pursuing a Bachelor of Science in Software Engineering (BSSE) at the University of Poonch Rawalakot. Developing knowledge and practical skills in software development, web technologies, database management, programming, and software engineering principles. Actively building projects using Python, Django, HTML, CSS, JavaScript, and Firebase.</p>
+                                
+                                
+                            </article>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="h-full rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 sm:p-7">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-10 h-10 rounded-xl inline-flex items-center justify-center bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                            </svg>
+                        </span>
+                        <h3 class="font-display text-xl font-bold">Certifications</h3>
+                    </div>
+
+                    <div class="grid gap-4">
+                        
+                            <article class="p-5 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400">2026</span>
+                                </div>
+                                <h4 class="font-display text-base font-bold mb-1">Python &amp; Django Full Stack Development</h4>
+                                <p class="text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2">Corvit RWP</p>
+                                
+                                    <p class="text-sm text-slate-600 dark:text-slate-400">Completed training in Python and Django Full Stack Web Development, gaining practical knowledge of frontend and backend development. Learned to build dynamic and responsive web applications using HTML, CSS, JavaScript, Python, and Django. Gained experience in database integration, Firebase Firestore, CRUD operations, user authentication, and backend development.</p>
+                                
+                                
+                            </article>
+                        
+                            <article class="p-5 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400">2026</span>
+                                </div>
+                                <h4 class="font-display text-base font-bold mb-1">Responsive Frontend &amp; Cloud Deployment</h4>
+                                <p class="text-sm font-semibold text-slate-600 dark:text-slate-300 mb-2">Corvit RWP</p>
+                                
+                                    <p class="text-sm text-slate-600 dark:text-slate-400">Gained practical experience in building responsive and user-friendly websites using HTML5, CSS3, and JavaScript. Learned to create mobile-friendly layouts, optimize website interfaces, and deploy web projects using GitHub and Netlify. Developed skills in frontend development, version control, and cloud-based website deployment.</p>
+                                
+                                
+                            </article>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="services" class="py-16 lg:py-24">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="mb-10 reveal">
+            <span class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">05 / Services</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">How I can help bring your web project to life.</h2>
+            <div class="section-accent-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            
+                <article class="service-card spotlight-card reveal h-full rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300">
+                    <div class="service-icon-box w-12 h-12 rounded-xl inline-flex items-center justify-center bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 mb-5" aria-hidden="true">
+                        
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>
+                            </svg>
+                        
+                    </div>
+
+                    <h3 class="font-display text-lg font-bold mb-2.5">Full Stack Django Web Apps</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">End-to-end web application development combining Python/Django backends with responsive, intuitive frontends.</p>
+
+                    
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>Custom Django models, views, and templates</span>
+                                </li>
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>User authentication &amp; Django Admin dashboards</span>
+                                </li>
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>Clean, maintainable project architecture</span>
+                                </li>
+                            
+                        </ul>
+                    
+                </article>
+            
+                <article class="service-card spotlight-card reveal h-full rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300">
+                    <div class="service-icon-box w-12 h-12 rounded-xl inline-flex items-center justify-center bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 mb-5" aria-hidden="true">
+                        
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M8 14l2 2 4-4"/>
+                            </svg>
+                        
+                    </div>
+
+                    <h3 class="font-display text-lg font-bold mb-2.5">Responsive Frontend Design</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Pixel-clean, mobile-first websites crafted with semantic HTML, modern CSS, JavaScript, and Bootstrap.</p>
+
+                    
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>Cross-device responsive layouts</span>
+                                </li>
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>Smooth animations and interactive UI controls</span>
+                                </li>
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>Accessible, fast-loading pages</span>
+                                </li>
+                            
+                        </ul>
+                    
+                </article>
+            
+                <article class="service-card spotlight-card reveal h-full rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300">
+                    <div class="service-icon-box w-12 h-12 rounded-xl inline-flex items-center justify-center bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 mb-5" aria-hidden="true">
+                        
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+                            </svg>
+                        
+                    </div>
+
+                    <h3 class="font-display text-lg font-bold mb-2.5">Database &amp; Firebase Integration</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Structured SQLite database schemas with Django ORM as well as Firebase integration for modern web features.</p>
+
+                    
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>Clean relational schema design</span>
+                                </li>
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>Validated contact &amp; data-entry forms</span>
+                                </li>
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>Firebase Auth and cloud data integration</span>
+                                </li>
+                            
+                        </ul>
+                    
+                </article>
+            
+                <article class="service-card spotlight-card reveal h-full rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 hover:-translate-y-1.5 hover:border-emerald-400/50 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30 transition duration-300">
+                    <div class="service-icon-box w-12 h-12 rounded-xl inline-flex items-center justify-center bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 mb-5" aria-hidden="true">
+                        
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 17l6-6-6-6"/><path d="M12 19h8"/>
+                            </svg>
+                        
+                    </div>
+
+                    <h3 class="font-display text-lg font-bold mb-2.5">Version Control &amp; Deployment</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Organized Git &amp; GitHub workflows and reliable frontend hosting with Netlify for smooth shipping.</p>
+
+                    
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>Clean Git commit history &amp; repository setup</span>
+                                </li>
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>Netlify continuous deployment pipelines</span>
+                                </li>
+                            
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" aria-hidden="true"></span>
+                                    <span>Beginner-friendly documentation &amp; handoff</span>
+                                </li>
+                            
+                        </ul>
+                    
+                </article>
+            
+        </div>
+    </div>
+</section>
+
+    <section id="cv" class="py-16 lg:py-24">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 reveal">
+            <div>
+                <span class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">06 / Curriculum Vitae</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">Interactive CV &amp; Resume Summary.</h2>
+                <div class="section-accent-line" aria-hidden="true"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                
+                <button
+                    type="button"
+                    onclick="window.print()"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm border border-slate-300 dark:border-white/15 bg-white dark:bg-surface text-slate-800 dark:text-slate-100 hover:border-emerald-400 hover:bg-emerald-500/10 transition"
+                >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+                    </svg>
+                    <span>Print / Save as PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Structured CV Sheet -->
+        <div id="cvPrintSheet" class="spotlight-card reveal rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 sm:p-10 shadow-xl shadow-slate-900/5 dark:shadow-black/30">
+            <!-- CV Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-7 border-b border-slate-200 dark:border-white/10">
+                <div>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold">Gul E Nayab</h3>
+                    <p class="text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">AI Django Full Stack Web Developer</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Open to Full-Stack Opportunities &amp; Freelance Projects</p>
+                </div>
+
+                <div class="flex flex-wrap sm:flex-col sm:items-end gap-1.5 text-xs font-mono text-slate-600 dark:text-slate-400">
+                    
+                        <span>Azad Kashmir</span>
+                    
+                    
+                    
+                        <a href="https://github.com/nayabkhan181" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition">GitHub Profile</a>
+                    
+                    
+                        <a href="https://www.linkedin.com/in/gul-e-nayab-a61999455/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition">LinkedIn Profile</a>
+                    
+                </div>
+            </div>
+
+            <!-- CV Body Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <h4 class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-2.5">Profile Summary</h4>
+                        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed mb-2">
+                            Hi, I&#x27;m Gul E Nayab — a Django Full Stack Web Developer dedicated to writing clean, maintainable Python code and crafting intuitive web experiences.
+                        </p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            I build full-stack web solutions powered by Python and Django on the backend, paired with semantic HTML, modern CSS, JavaScript, and Bootstrap on the frontend. I also integrate Firebase services, manage codebases with Git &amp; GitHub, and deploy static frontends seamlessly on Netlify.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Core Services &amp; Capabilities</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            
+                                <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                                    <strong class="block font-display text-sm mb-1">Full Stack Django Web Apps</strong>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">End-to-end web application development combining Python/Django backends with responsive, intuitive frontends.</p>
+                                </div>
+                            
+                                <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                                    <strong class="block font-display text-sm mb-1">Responsive Frontend Design</strong>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Pixel-clean, mobile-first websites crafted with semantic HTML, modern CSS, JavaScript, and Bootstrap.</p>
+                                </div>
+                            
+                                <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                                    <strong class="block font-display text-sm mb-1">Database &amp; Firebase Integration</strong>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Structured SQLite database schemas with Django ORM as well as Firebase integration for modern web features.</p>
+                                </div>
+                            
+                                <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                                    <strong class="block font-display text-sm mb-1">Version Control &amp; Deployment</strong>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Organized Git &amp; GitHub workflows and reliable frontend hosting with Netlify for smooth shipping.</p>
+                                </div>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <h4 class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Technical Skills</h4>
+                        <div class="flex flex-wrap gap-2">
+                            
+                                <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                                    Python
+                                </span>
+                            
+                                <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                                    Django
+                                </span>
+                            
+                                <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                                    HTML
+                                </span>
+                            
+                                <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                                    CSS
+                                </span>
+                            
+                                <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                                    JavaScript
+                                </span>
+                            
+                                <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                                    Bootstrap
+                                </span>
+                            
+                                <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                                    Firebase
+                                </span>
+                            
+                                <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                                    Git &amp; GitHub
+                                </span>
+                            
+                                <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                                    Netlify
+                                </span>
+                            
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-mono text-xs uppercase tracking-widest text-slate-500 mb-3">Education &amp; Certifications</h4>
+                        <div class="space-y-3">
+                            
+                                <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">2023-2027</span>
+                                        <span class="font-mono text-[10px] uppercase text-slate-500">Education</span>
+                                    </div>
+                                    <strong class="block text-sm font-display">Software Engineering</strong>
+                                    <span class="text-xs text-slate-600 dark:text-slate-400">University of Poonch Rawalakot</span>
+                                </div>
+                            
+                            
+                                <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">2026</span>
+                                        <span class="font-mono text-[10px] uppercase text-slate-500">Certification</span>
+                                    </div>
+                                    <strong class="block text-sm font-display">Python &amp; Django Full Stack Development</strong>
+                                    <span class="text-xs text-slate-600 dark:text-slate-400">Corvit RWP</span>
+                                </div>
+                            
+                                <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">2026</span>
+                                        <span class="font-mono text-[10px] uppercase text-slate-500">Certification</span>
+                                    </div>
+                                    <strong class="block text-sm font-display">Responsive Frontend &amp; Cloud Deployment</strong>
+                                    <span class="text-xs text-slate-600 dark:text-slate-400">Corvit RWP</span>
+                                </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="contact" class="py-16 lg:py-24">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="mb-10 reveal">
+            <span class="inline-block font-mono text-xs font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2">07 / Contact Me</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">Let's build something reliable together.</h2>
+            <div class="section-accent-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-5 reveal">
+                <div class="h-full rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/30">
+                    <h3 class="font-display text-xl font-bold mb-2.5">Direct Channels</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+                        Have an idea, freelance project, or full-stack opportunity? Send a message using the form and I will get back to you soon.
+                    </p>
+
+                    <div class="grid gap-3 mb-6">
+                        <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                            <span class="block font-mono text-[11px] uppercase text-slate-500">Developer</span>
+                            <strong class="text-sm">Gul E Nayab</strong>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                            <span class="block font-mono text-[11px] uppercase text-slate-500">Specialty</span>
+                            <strong class="text-sm">AI Django Full Stack Web Developer</strong>
+                        </div>
+                        
+                            <div class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-elevated border border-slate-200/80 dark:border-white/10">
+                                <span class="block font-mono text-[11px] uppercase text-slate-500">Location</span>
+                                <strong class="text-sm">Azad Kashmir</strong>
+                            </div>
+                        
+                        
+                    </div>
+
+                    <div class="flex flex-wrap gap-2.5">
+                        
+                            <a href="https://github.com/nayabkhan181" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-white/15 hover:border-emerald-400 hover:bg-emerald-500/10 transition">GitHub Profile</a>
+                        
+                        
+                            <a href="https://www.linkedin.com/in/gul-e-nayab-a61999455/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-white/15 hover:border-emerald-400 hover:bg-emerald-500/10 transition">LinkedIn Profile</a>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 reveal">
+                <div class="h-full rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/30">
+                    
+
+                    <div id="contactFeedback" class="hidden px-4 py-3 rounded-xl mb-5 text-sm border" role="status" aria-live="polite"></div>
+
+                    <form id="contactForm" name="contact" method="POST" data-netlify="true" action="#contact" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="id_name" class="block text-xs font-semibold mb-1.5">Name</label>
+                                <input type="text" name="name" class="w-full rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-elevated px-4 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition" placeholder="Your full name" autocomplete="name" maxlength="120" required id="id_name">
+                                
+                                <div class="text-xs text-rose-500 dark:text-rose-400 mt-1" data-error-for="name"></div>
+                            </div>
+
+                            <div>
+                                <label for="id_email" class="block text-xs font-semibold mb-1.5">Email</label>
+                                <input type="email" name="email" class="w-full rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-elevated px-4 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition" placeholder="you@example.com" autocomplete="email" maxlength="254" required id="id_email">
+                                
+                                <div class="text-xs text-rose-500 dark:text-rose-400 mt-1" data-error-for="email"></div>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label for="id_subject" class="block text-xs font-semibold mb-1.5">Subject</label>
+                                <input type="text" name="subject" class="w-full rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-elevated px-4 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition" placeholder="Project inquiry, collaboration, or role" maxlength="180" required id="id_subject">
+                                
+                                <div class="text-xs text-rose-500 dark:text-rose-400 mt-1" data-error-for="subject"></div>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label for="id_message" class="block text-xs font-semibold mb-1.5">Message</label>
+                                <textarea name="message" cols="40" rows="5" class="w-full rounded-xl border border-slate-300 dark:border-white/10 bg-slate-50 dark:bg-elevated px-4 py-3 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 transition" placeholder="Tell me about your project goals, timeline, or question..." required id="id_message">
+</textarea>
+                                
+                                <div class="text-xs text-rose-500 dark:text-rose-400 mt-1" data-error-for="message"></div>
+                            </div>
+
+                            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2">
+                                <button type="submit" id="contactSubmitBtn" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 disabled:opacity-60 transition">
+                                    <span>Send Message</span>
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                    </svg>
+                                </button>
+                                <span class="font-mono text-xs text-slate-500">Powered by Netlify Forms.</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-white/10 bg-white dark:bg-surface py-14">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-200 dark:border-white/10">
+            <div class="lg:col-span-5">
+                <a class="inline-flex items-center gap-3 group" href="#home">
+                    
+<span class="nk-personal-logo inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+    
+    <img
+        src="static/images/gn-logo.png"
+        alt="Nayab Khan Logo"
+        class="h-10 sm:h-11 w-auto object-contain select-none"
+    >
+    
+</span>
+
+                    <span class="flex flex-col leading-tight">
+                        <strong class="font-display text-base font-bold">Gul E Nayab</strong>
+                        <small class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Gul E Nayab &bull; AI Django Full Stack Web Developer</small>
+                    </span>
+                </a>
+                <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 max-w-xs leading-relaxed">
+                    Crafted with Python, Django, SQLite, HTML, Tailwind CSS, and JavaScript.
+                </p>
+            </div>
+
+            <div class="lg:col-span-2">
+                <h3 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-3.5">Navigation</h3>
+                <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="#home">Home</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="#about">About Me</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="#skills">Technical Skills</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="#projects">My Projects</a></li>
+                </ul>
+            </div>
+
+            <div class="lg:col-span-2">
+                <h3 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-3.5">More</h3>
+                <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="#education">Education &amp; Certifications</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="#services">Services</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="#cv">CV / Resume</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="#contact">Contact Me</a></li>
+                </ul>
+            </div>
+
+            <div class="lg:col-span-3">
+                <h3 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-3.5">Connect</h3>
+                <div class="flex flex-wrap gap-2">
+                    
+                        <a href="https://github.com/nayabkhan181" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-elevated text-xs text-slate-700 dark:text-slate-300 hover:border-emerald-400 hover:text-emerald-400 transition">GitHub</a>
+                    
+                    
+                        <a href="https://www.linkedin.com/in/gul-e-nayab-a61999455/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-elevated text-xs text-slate-700 dark:text-slate-300 hover:border-emerald-400 hover:text-emerald-400 transition">LinkedIn</a>
+                    
+                    
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-6 text-xs text-slate-500">
+            <p>&copy; 2026 Gul E Nayab (Gul E Nayab). Built with Django, SQLite &amp; Tailwind CSS.</p>
+            <a href="#top" class="font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 transition">Back to top &uarr;</a>
+        </div>
+    </div>
+</footer>
+
+
+    <button
+        type="button"
+        id="backToTop"
+        class="fixed right-6 bottom-24 z-40 w-11 h-11 rounded-xl border border-slate-300/70 dark:border-white/10 bg-white/90 dark:bg-surface/90 text-slate-800 dark:text-slate-100 shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-2.5 transition-all duration-300 hover:border-emerald-400 hover:text-emerald-400"
+        aria-label="Back to top"
+        title="Back to top"
+    >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Professional Coming Soon Modal for Pending Project Links -->
+<div
+    id="nkComingSoonModal"
+    class="hidden fixed inset-0 z-[70] items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="comingSoonHeading"
+    aria-hidden="true"
+>
+    <div class="relative w-full max-w-md rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/15 p-6 sm:p-8 shadow-2xl shadow-slate-900/30 dark:shadow-black/70">
+        <button
+            type="button"
+            id="comingSoonCloseX"
+            class="absolute top-4 right-4 w-8 h-8 rounded-lg inline-flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 transition"
+            aria-label="Close modal"
+        >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+        </button>
+
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+        </div>
+
+        <span id="comingSoonBadge" class="inline-block font-mono text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 mb-2">
+            Coming Soon
+        </span>
+
+        <h3 id="comingSoonHeading" class="font-display text-xl sm:text-2xl font-bold mb-2">
+            Link Coming Soon
+        </h3>
+
+        <p id="comingSoonMessage" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+            This resource is currently being prepared and will be published soon.
+        </p>
+
+        <div class="flex flex-wrap gap-2.5">
+            <a
+                id="comingSoonDetailsLink"
+                href="#"
+                class="hidden flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-md hover:-translate-y-0.5 transition"
+            >
+                View Details
+            </a>
+            <a
+                href="#contact"
+                id="comingSoonContactLink"
+                class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-white/15 hover:border-emerald-400 hover:bg-emerald-500/10 transition"
+            >
+                Request Walkthrough
+            </a>
+            <button
+                type="button"
+                id="comingSoonDismiss"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-slate-400 transition"
+            >
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- Floating AI Chatbot Launcher & Drawer -->
+<div id="nkChatbotRoot" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <!-- Chat Window -->
+    <section
+        id="nkChatWindow"
+        class="nk-chat-window hidden flex-col mb-3 w-[calc(100vw-2rem)] sm:w-[410px] h-[540px] max-h-[74vh] rounded-3xl bg-white/95 dark:bg-surface/95 backdrop-blur-xl border border-slate-200 dark:border-white/15 shadow-2xl shadow-slate-900/20 dark:shadow-black/60 overflow-hidden"
+        aria-label="Nayab Khan AI Assistant"
+        aria-hidden="true"
+    >
+        <!-- Header -->
+        <header class="flex items-center justify-between gap-3 px-4 py-3.5 bg-slate-100/90 dark:bg-elevated/95 border-b border-slate-200 dark:border-white/10">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="relative w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-[#052015] font-display font-extrabold text-xs flex items-center justify-center shadow-md shadow-emerald-500/25">
+                    AI
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white dark:ring-elevated"></span>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-display text-sm font-bold text-slate-900 dark:text-slate-100 truncate">Nayab AI Assistant</h2>
+                    <p class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 truncate">Groq Free LLM &bull; Online</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+                <button
+                    type="button"
+                    id="nkChatClear"
+                    class="px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-slate-600 dark:text-slate-400 hover:bg-slate-200/80 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white transition"
+                    title="Clear conversation"
+                >
+                    Clear
+                </button>
+                <button
+                    type="button"
+                    id="nkChatClose"
+                    class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200/80 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white transition"
+                    aria-label="Close chat"
+                    title="Close chat"
+                >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Message Feed -->
+        <div id="nkChatMessages" class="flex-1 overflow-y-auto px-4 py-4 space-y-4 scroll-smooth">
+            <div class="flex items-start gap-2.5">
+                <div class="w-7 h-7 shrink-0 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-display font-bold text-[11px] flex items-center justify-center mt-0.5">
+                    NK
+                </div>
+                <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-slate-100 dark:bg-elevated border border-slate-200/80 dark:border-white/10 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200">
+                    <div class="chat-markdown">
+                        <p>Hi! I'm <strong>Nayab Khan's AI assistant</strong>. Ask me about Nayab's Django &amp; full-stack skills, projects, services, or how to get in touch.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div id="nkChatQuickPrompts" class="flex flex-wrap gap-1.5 pl-9">
+                <button type="button" class="nk-quick-chip text-xs px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition" data-prompt="What are Nayab Khan's technical skills?">
+                    Technical skills
+                </button>
+                <button type="button" class="nk-quick-chip text-xs px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition" data-prompt="What services does Nayab offer?">
+                    Services offered
+                </button>
+                <button type="button" class="nk-quick-chip text-xs px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition" data-prompt="Show me a simple Django view example in Markdown.">
+                    Django example
+                </button>
+            </div>
+        </div>
+
+        <!-- Input Form -->
+        <form id="nkChatForm" data-chat-url="static" class="p-3 bg-slate-50/90 dark:bg-elevated/90 border-t border-slate-200 dark:border-white/10">
+            <div class="flex items-end gap-2">
+                <textarea
+                    id="nkChatInput"
+                    rows="1"
+                    maxlength="2000"
+                    placeholder="Ask anything about Nayab..."
+                    class="flex-1 resize-none rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-surface px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 max-h-28"
+                ></textarea>
+                <button
+                    type="submit"
+                    id="nkChatSend"
+                    class="w-10 h-10 shrink-0 rounded-xl inline-flex items-center justify-center text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-md shadow-emerald-500/25 hover:-translate-y-0.5 disabled:opacity-50 transition"
+                    aria-label="Send message"
+                    title="Send message"
+                >
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </button>
+            </div>
+            <p class="mt-1.5 text-[10px] font-mono text-slate-500 text-center">Markdown rendered &bull; Press Enter to send</p>
+        </form>
+    </section>
+
+    <!-- Floating Bottom-Right Chatbot Icon Button -->
+    <button
+        type="button"
+        id="nkChatToggle"
+        class="nk-chat-launcher group relative w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-[#052015] shadow-xl shadow-emerald-500/30 flex items-center justify-center hover:-translate-y-1 hover:shadow-emerald-500/45 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-emerald-400/30"
+        aria-controls="nkChatWindow"
+        aria-expanded="false"
+        aria-label="Open AI Chatbot"
+        title="Chat with Nayab AI"
+    >
+        <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-amber-400 ring-2 ring-[#f5f6f2] dark:ring-obsidian"></span>
+        <!-- Chat Icon (shown when closed) -->
+        <svg id="nkChatIconOpen" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+        </svg>
+        <!-- Close Icon (shown when open) -->
+        <svg id="nkChatIconClose" class="hidden" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+    </button>
+</div>
+
+
+    <!-- Markdown & Sanitization for Chatbot UI -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+    <script src="static/js/main.js?v=13"></script>
+</body>
+</html>

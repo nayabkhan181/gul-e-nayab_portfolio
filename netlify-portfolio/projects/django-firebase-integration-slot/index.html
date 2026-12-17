@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gul E Nayab — AI Django Full Stack Web Developer. Building reliable, clean, and responsive web applications from SQLite database models to interactive frontend interfaces.">
+    <title>Django Backend &amp; Firebase Integration (Slot 2) | Gul E Nayab</title>
+
+    <!-- Prevent theme flash before Tailwind renders -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('nk-theme');
+            const isLight = savedTheme === 'light';
+            document.documentElement.classList.toggle('dark', !isLight);
+            document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+        })();
+    </script>
+
+    <!-- Google Fonts: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'system-ui', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#080c14',
+                        surface: '#0f1624',
+                        elevated: '#151e30',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Custom Animations & Ambient Grid Helpers -->
+    <link rel="stylesheet" href="../../static/css/style.css?v=13">
+</head>
+<body class="min-h-screen bg-[#f5f6f2] text-slate-900 dark:bg-obsidian dark:text-slate-100 font-sans antialiased overflow-x-hidden transition-colors duration-300 relative">
+    
+    <!-- Top Scroll Progress Indicator -->
+    <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] w-0 z-[60] bg-gradient-to-r from-emerald-400 via-teal-400 to-amber-400 pointer-events-none" aria-hidden="true"></div>
+    <!-- Multi-Layer Animated Background -->
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="bg-aurora"></div>
+        <div class="ambient-orb-emerald"></div>
+        <div class="ambient-orb-cyan"></div>
+        <div class="ambient-orb-amber"></div>
+        <div class="ambient-grid"></div>
+        <div class="bg-light-beam"></div>
+        <canvas id="bgParticlesCanvas" class="absolute inset-0 w-full h-full"></canvas>
+    </div>
+
+    <header id="siteHeader" class="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-surface/80 border-b border-slate-200/80 dark:border-white/10 transition-shadow duration-300">
+    <nav class="max-w-[1180px] mx-auto px-4 sm:px-6 py-3.5" aria-label="Main navigation">
+        <div class="flex items-center justify-between gap-4">
+            <a class="inline-flex items-center gap-3 group" href="../../index.html#home">
+                
+<span class="nk-personal-logo inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+    
+    <img
+        src="../../static/images/gn-logo.jpg"
+        alt="Nayab Khan Logo"
+        class="h-10 sm:h-11 w-auto rounded-xl object-contain select-none"
+    >
+    
+</span>
+
+                <span class="flex flex-col leading-tight">
+                    <strong class="font-display text-base font-bold text-slate-900 dark:text-slate-100">Gul E Nayab</strong>
+                    <small class="font-mono text-[11px] text-slate-500 dark:text-slate-400">AI Django Full Stack Web Developer</small>
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <ul class="hidden lg:flex items-center gap-1">
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="../../index.html#home">Home</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="../../index.html#about">About</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="../../index.html#skills">Skills</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="../../index.html#projects">Projects</a></li>
+                <li><a class="nk-nav-link px-3.5 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="../../index.html#education">Education</a></li>
+                <li><a class="nk-nav-link px-3 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="../../index.html#services">Services</a></li>
+                <li><a class="nk-nav-link px-3 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="../../index.html#cv">CV</a></li>
+                <li><a class="nk-nav-link px-3 py-2 rounded-full text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-emerald-500/10 transition" href="../../index.html#contact">Contact</a></li>
+            </ul>
+
+            <!-- Actions + Mobile Toggle -->
+            <div class="flex items-center gap-2.5">
+                <button
+                    type="button"
+                    data-theme-toggle
+                    class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface text-slate-800 dark:text-slate-100 hover:border-emerald-400/50 hover:-translate-y-0.5 transition"
+                    aria-label="Toggle color theme"
+                    title="Switch theme"
+                >
+                    <!-- Sun shown in dark mode -->
+                    <span class="hidden dark:inline-flex" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                    </span>
+                    <!-- Moon shown in light mode -->
+                    <span class="inline-flex dark:hidden" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                    </span>
+                </button>
+
+                <a href="../../index.html#contact" class="hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-semibold text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-md shadow-emerald-500/20 hover:-translate-y-0.5 transition">
+                    Hire Me
+                </a>
+
+                <button
+                    type="button"
+                    id="mobileMenuBtn"
+                    class="lg:hidden inline-flex flex-col items-center justify-center gap-1.5 w-10 h-10 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-surface px-2.5"
+                    aria-controls="mobileNavDrawer"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                >
+                    <span class="block w-full h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+                    <span class="block w-full h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+                    <span class="block w-full h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileNavDrawer" class="hidden lg:hidden pt-4 pb-2 border-t border-slate-200/80 dark:border-white/10 mt-3">
+            <ul class="flex flex-col gap-1">
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="../../index.html#home">Home</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="../../index.html#about">About</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="../../index.html#skills">Skills</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="../../index.html#projects">Projects</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="../../index.html#education">Education</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="../../index.html#services">Services</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="../../index.html#cv">CV</a></li>
+                <li><a class="nk-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-emerald-500/10" href="../../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+
+    <main id="top">
+        
+<section class="py-14 lg:py-20">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="mb-6">
+            <a href="../../index.html#projects" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-elevated border border-slate-300/70 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-emerald-400 transition">
+                &larr; Back to Projects
+            </a>
+        </div>
+
+        <div class="rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 sm:p-10 shadow-2xl shadow-slate-900/5 dark:shadow-black/30">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                        <span class="font-mono text-xs uppercase text-emerald-600 dark:text-emerald-400">Backend / Django</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-4xl font-bold leading-tight mb-4">Django Backend &amp; Firebase Integration (Slot 2)</h1>
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-7 leading-relaxed">Starter slot reserved for a backend-focused or Firebase-connected project. Update with your real repository and live deployment URL from Django Admin.</p>
+
+                    
+                        <div class="mt-7">
+                            <h2 class="font-display text-xl font-bold mb-2.5">Overview</h2>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Use this slot to showcase your Python/Django backend engineering, authentication flows, or Firebase integration work. Uncheck &quot;Is starter slot&quot; in Django Admin once customized.</p>
+                        </div>
+                    
+
+                    
+                        <div class="mt-7">
+                            <h2 class="font-display text-xl font-bold mb-3">Key Highlights</h2>
+                            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                                
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" aria-hidden="true"></span>
+                                        <span>Structured data modeling and clean view logic</span>
+                                    </li>
+                                
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" aria-hidden="true"></span>
+                                        <span>Authentication and real-time cloud capabilities</span>
+                                    </li>
+                                
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" aria-hidden="true"></span>
+                                        <span>Version-controlled workflow with Git &amp; GitHub</span>
+                                    </li>
+                                
+                            </ul>
+                        </div>
+                    
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-slate-100/80 dark:bg-elevated border border-slate-200 dark:border-white/10 p-6">
+                        
+                            <div class="mb-5 rounded-xl overflow-hidden aspect-[16/10] border border-slate-200 dark:border-white/10">
+                                <img src="../../media/projects/bank-management-system.png" alt="Django Backend &amp; Firebase Integration (Slot 2)" class="w-full h-full object-cover object-top block">
+                            </div>
+                        
+
+                        <h3 class="font-display text-base font-bold mb-3">Tech Stack</h3>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                            
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300">Python</span>
+                            
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300">Django</span>
+                            
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300">Firebase</span>
+                            
+                                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-surface border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300">Git &amp; GitHub</span>
+                            
+                        </div>
+
+                        
+                            <h3 class="font-display text-base font-bold mb-3">Project Links</h3>
+                            <div class="grid gap-2.5">
+                                
+                                    <a href="https://github.com/nayabkhan181/bank_management_system" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-white/15 hover:border-emerald-400 hover:bg-emerald-500/10 transition">
+                                        View Source on GitHub
+                                    </a>
+                                
+
+                                
+                                    <a href="https://app.netlify.com/projects/bank-management-system-rug0/overview" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-3 rounded-xl text-sm font-semibold text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-md hover:-translate-y-0.5 transition">
+                                        Open Live Demo &rarr;
+                                    </a>
+                                
+                            </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+            <div class="mt-14">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold mb-6">More Projects</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                        <article class="rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 flex flex-col hover:-translate-y-1 hover:border-emerald-400/50 transition">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="font-mono text-xs uppercase text-emerald-600 dark:text-emerald-400">Full Stack</span>
+                                <a href="../../projects/full-stack-django-web-app-slot/index.html" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                                    Details &rarr;
+                                </a>
+                            </div>
+                            <h3 class="font-display text-lg font-bold mb-2">
+                                <a href="../../projects/full-stack-django-web-app-slot/index.html" class="hover:text-emerald-500 transition">Full Stack Django Web Application (Slot 1)</a>
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Starter project slot ready for your real Django full-stack application. Edit title, description, screenshot, and real GitHub/Live Demo links in Django Admin.</p>
+                        </article>
+                    
+                        <article class="rounded-2xl bg-white dark:bg-surface border border-slate-200 dark:border-white/10 p-6 flex flex-col hover:-translate-y-1 hover:border-emerald-400/50 transition">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="font-mono text-xs uppercase text-emerald-600 dark:text-emerald-400">Frontend UI</span>
+                                <a href="../../projects/responsive-frontend-netlify-slot/index.html" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                                    Details &rarr;
+                                </a>
+                            </div>
+                            <h3 class="font-display text-lg font-bold mb-2">
+                                <a href="../../projects/responsive-frontend-netlify-slot/index.html" class="hover:text-emerald-500 transition">Responsive Frontend Showcase on Netlify (Slot 3)</a>
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Starter slot for a modern responsive frontend project deployed on Netlify. Replace with your real project details and live link anytime.</p>
+                        </article>
+                    
+                </div>
+            </div>
+        
+    </div>
+</section>
+
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-white/10 bg-white dark:bg-surface py-14">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-200 dark:border-white/10">
+            <div class="lg:col-span-5">
+                <a class="inline-flex items-center gap-3 group" href="../../index.html#home">
+                    
+<span class="nk-personal-logo inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+    
+    <img
+        src="../../static/images/gn-logo.png"
+        alt="Nayab Khan Logo"
+        class="h-10 sm:h-11 w-auto object-contain select-none"
+    >
+    
+</span>
+
+                    <span class="flex flex-col leading-tight">
+                        <strong class="font-display text-base font-bold">Gul E Nayab</strong>
+                        <small class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Gul E Nayab &bull; AI Django Full Stack Web Developer</small>
+                    </span>
+                </a>
+                <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 max-w-xs leading-relaxed">
+                    Crafted with Python, Django, SQLite, HTML, Tailwind CSS, and JavaScript.
+                </p>
+            </div>
+
+            <div class="lg:col-span-2">
+                <h3 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-3.5">Navigation</h3>
+                <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="../../index.html#home">Home</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="../../index.html#about">About Me</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="../../index.html#skills">Technical Skills</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="../../index.html#projects">My Projects</a></li>
+                </ul>
+            </div>
+
+            <div class="lg:col-span-2">
+                <h3 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-3.5">More</h3>
+                <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="../../index.html#education">Education &amp; Certifications</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="../../index.html#services">Services</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="../../index.html#cv">CV / Resume</a></li>
+                    <li><a class="hover:text-emerald-500 dark:hover:text-emerald-400 transition" href="../../index.html#contact">Contact Me</a></li>
+                </ul>
+            </div>
+
+            <div class="lg:col-span-3">
+                <h3 class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-3.5">Connect</h3>
+                <div class="flex flex-wrap gap-2">
+                    
+                        <a href="https://github.com/nayabkhan181" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-elevated text-xs text-slate-700 dark:text-slate-300 hover:border-emerald-400 hover:text-emerald-400 transition">GitHub</a>
+                    
+                    
+                        <a href="https://www.linkedin.com/in/gul-e-nayab-a61999455/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-elevated text-xs text-slate-700 dark:text-slate-300 hover:border-emerald-400 hover:text-emerald-400 transition">LinkedIn</a>
+                    
+                    
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-6 text-xs text-slate-500">
+            <p>&copy; 2026 Gul E Nayab (Gul E Nayab). Built with Django, SQLite &amp; Tailwind CSS.</p>
+            <a href="#top" class="font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 transition">Back to top &uarr;</a>
+        </div>
+    </div>
+</footer>
+
+
+    <button
+        type="button"
+        id="backToTop"
+        class="fixed right-6 bottom-24 z-40 w-11 h-11 rounded-xl border border-slate-300/70 dark:border-white/10 bg-white/90 dark:bg-surface/90 text-slate-800 dark:text-slate-100 shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-2.5 transition-all duration-300 hover:border-emerald-400 hover:text-emerald-400"
+        aria-label="Back to top"
+        title="Back to top"
+    >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <!-- Professional Coming Soon Modal for Pending Project Links -->
+<div
+    id="nkComingSoonModal"
+    class="hidden fixed inset-0 z-[70] items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="comingSoonHeading"
+    aria-hidden="true"
+>
+    <div class="relative w-full max-w-md rounded-3xl bg-white dark:bg-surface border border-slate-200 dark:border-white/15 p-6 sm:p-8 shadow-2xl shadow-slate-900/30 dark:shadow-black/70">
+        <button
+            type="button"
+            id="comingSoonCloseX"
+            class="absolute top-4 right-4 w-8 h-8 rounded-lg inline-flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10 transition"
+            aria-label="Close modal"
+        >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+        </button>
+
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+        </div>
+
+        <span id="comingSoonBadge" class="inline-block font-mono text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 mb-2">
+            Coming Soon
+        </span>
+
+        <h3 id="comingSoonHeading" class="font-display text-xl sm:text-2xl font-bold mb-2">
+            Link Coming Soon
+        </h3>
+
+        <p id="comingSoonMessage" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+            This resource is currently being prepared and will be published soon.
+        </p>
+
+        <div class="flex flex-wrap gap-2.5">
+            <a
+                id="comingSoonDetailsLink"
+                href="#"
+                class="hidden flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-md hover:-translate-y-0.5 transition"
+            >
+                View Details
+            </a>
+            <a
+                href="../../index.html#contact"
+                id="comingSoonContactLink"
+                class="flex-1 inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-white/15 hover:border-emerald-400 hover:bg-emerald-500/10 transition"
+            >
+                Request Walkthrough
+            </a>
+            <button
+                type="button"
+                id="comingSoonDismiss"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-elevated border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-slate-400 transition"
+            >
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- Floating AI Chatbot Launcher & Drawer -->
+<div id="nkChatbotRoot" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <!-- Chat Window -->
+    <section
+        id="nkChatWindow"
+        class="nk-chat-window hidden flex-col mb-3 w-[calc(100vw-2rem)] sm:w-[410px] h-[540px] max-h-[74vh] rounded-3xl bg-white/95 dark:bg-surface/95 backdrop-blur-xl border border-slate-200 dark:border-white/15 shadow-2xl shadow-slate-900/20 dark:shadow-black/60 overflow-hidden"
+        aria-label="Nayab Khan AI Assistant"
+        aria-hidden="true"
+    >
+        <!-- Header -->
+        <header class="flex items-center justify-between gap-3 px-4 py-3.5 bg-slate-100/90 dark:bg-elevated/95 border-b border-slate-200 dark:border-white/10">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="relative w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-[#052015] font-display font-extrabold text-xs flex items-center justify-center shadow-md shadow-emerald-500/25">
+                    AI
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white dark:ring-elevated"></span>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-display text-sm font-bold text-slate-900 dark:text-slate-100 truncate">Nayab AI Assistant</h2>
+                    <p class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 truncate">Groq Free LLM &bull; Online</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+                <button
+                    type="button"
+                    id="nkChatClear"
+                    class="px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-slate-600 dark:text-slate-400 hover:bg-slate-200/80 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white transition"
+                    title="Clear conversation"
+                >
+                    Clear
+                </button>
+                <button
+                    type="button"
+                    id="nkChatClose"
+                    class="w-8 h-8 rounded-lg inline-flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-200/80 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white transition"
+                    aria-label="Close chat"
+                    title="Close chat"
+                >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Message Feed -->
+        <div id="nkChatMessages" class="flex-1 overflow-y-auto px-4 py-4 space-y-4 scroll-smooth">
+            <div class="flex items-start gap-2.5">
+                <div class="w-7 h-7 shrink-0 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-display font-bold text-[11px] flex items-center justify-center mt-0.5">
+                    NK
+                </div>
+                <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-slate-100 dark:bg-elevated border border-slate-200/80 dark:border-white/10 px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-200">
+                    <div class="chat-markdown">
+                        <p>Hi! I'm <strong>Nayab Khan's AI assistant</strong>. Ask me about Nayab's Django &amp; full-stack skills, projects, services, or how to get in touch.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div id="nkChatQuickPrompts" class="flex flex-wrap gap-1.5 pl-9">
+                <button type="button" class="nk-quick-chip text-xs px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition" data-prompt="What are Nayab Khan's technical skills?">
+                    Technical skills
+                </button>
+                <button type="button" class="nk-quick-chip text-xs px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition" data-prompt="What services does Nayab offer?">
+                    Services offered
+                </button>
+                <button type="button" class="nk-quick-chip text-xs px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition" data-prompt="Show me a simple Django view example in Markdown.">
+                    Django example
+                </button>
+            </div>
+        </div>
+
+        <!-- Input Form -->
+        <form id="nkChatForm" data-chat-url="static" class="p-3 bg-slate-50/90 dark:bg-elevated/90 border-t border-slate-200 dark:border-white/10">
+            <div class="flex items-end gap-2">
+                <textarea
+                    id="nkChatInput"
+                    rows="1"
+                    maxlength="2000"
+                    placeholder="Ask anything about Nayab..."
+                    class="flex-1 resize-none rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-surface px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 max-h-28"
+                ></textarea>
+                <button
+                    type="submit"
+                    id="nkChatSend"
+                    class="w-10 h-10 shrink-0 rounded-xl inline-flex items-center justify-center text-[#052015] bg-gradient-to-br from-emerald-400 to-emerald-500 shadow-md shadow-emerald-500/25 hover:-translate-y-0.5 disabled:opacity-50 transition"
+                    aria-label="Send message"
+                    title="Send message"
+                >
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </button>
+            </div>
+            <p class="mt-1.5 text-[10px] font-mono text-slate-500 text-center">Markdown rendered &bull; Press Enter to send</p>
+        </form>
+    </section>
+
+    <!-- Floating Bottom-Right Chatbot Icon Button -->
+    <button
+        type="button"
+        id="nkChatToggle"
+        class="nk-chat-launcher group relative w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-[#052015] shadow-xl shadow-emerald-500/30 flex items-center justify-center hover:-translate-y-1 hover:shadow-emerald-500/45 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-emerald-400/30"
+        aria-controls="nkChatWindow"
+        aria-expanded="false"
+        aria-label="Open AI Chatbot"
+        title="Chat with Nayab AI"
+    >
+        <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-amber-400 ring-2 ring-[#f5f6f2] dark:ring-obsidian"></span>
+        <!-- Chat Icon (shown when closed) -->
+        <svg id="nkChatIconOpen" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+        </svg>
+        <!-- Close Icon (shown when open) -->
+        <svg id="nkChatIconClose" class="hidden" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+    </button>
+</div>
+
+
+    <!-- Markdown & Sanitization for Chatbot UI -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+    <script src="../../static/js/main.js?v=13"></script>
+</body>
+</html>

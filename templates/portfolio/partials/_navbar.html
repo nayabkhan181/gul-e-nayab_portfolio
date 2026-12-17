@@ -2,7 +2,7 @@
     <nav class="max-w-[1180px] mx-auto px-4 sm:px-6 py-3.5" aria-label="Main navigation">
         <div class="flex items-center justify-between gap-4">
             <a class="inline-flex items-center gap-3 group" href="{% url 'portfolio:home' %}#home">
-                {% include 'portfolio/partials/_logo.html' %}
+                {% include 'portfolio/partials/_logo.html' with keep_bg=True %}
                 <span class="flex flex-col leading-tight">
                     <strong class="font-display text-base font-bold text-slate-900 dark:text-slate-100">Gul E Nayab</strong>
                     <small class="font-mono text-[11px] text-slate-500 dark:text-slate-400">{{ profile.headline }}</small>

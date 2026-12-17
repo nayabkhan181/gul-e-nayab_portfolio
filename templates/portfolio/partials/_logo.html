@@ -1,8 +1,16 @@
 {% load static %}
 <span class="nk-personal-logo inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+    {% if keep_bg %}
     <img
-        src="{% static 'images/nk-logo.png' %}"
+        src="{% static 'images/gn-logo.jpg' %}"
+        alt="Nayab Khan Logo"
+        class="h-10 sm:h-11 w-auto rounded-xl object-contain select-none"
+    >
+    {% else %}
+    <img
+        src="{% static 'images/gn-logo.png' %}"
         alt="Nayab Khan Logo"
         class="h-10 sm:h-11 w-auto object-contain select-none"
     >
+    {% endif %}
 </span>

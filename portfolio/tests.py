@@ -32,7 +32,7 @@ class PortfolioTests(TestCase):
         self.assertNotContains(response, 'nayab_khan')
         self.assertContains(response, 'AI Django Full Stack Web Developer')
         self.assertContains(response, 'nk-personal-logo')
-        self.assertContains(response, 'images/nk-logo.png')
+        self.assertContains(response, 'images/gn-logo.png')
         self.assertNotContains(response, '>NK<')
         self.assertContains(response, 'DeveloperProfile')
         self.assertNotContains(response, 'Admin Dashboard')
